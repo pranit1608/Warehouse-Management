@@ -1,0 +1,43 @@
+<apex:page standardController="Salesorder__c"
+           extensions="SalesorderLineEditorExt"
+           tabStyle="Salesorder__c">
+
+    <apex:form >
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Edit Salesorder Line Items" mode="edit">
+            <apex:pageBlockTable value="{!lines}" var="lw">
+
+                <apex:column headerValue="Remove">
+                    <apex:inputCheckbox value="{!lw.toDelete}"/>
+                </apex:column>
+
+                <apex:column headerValue="Product">
+                    <apex:outputField value="{!lw.line.Product__c}"/>
+                </apex:column>
+
+                <apex:column headerValue="Quantity">
+                    <apex:inputField value="{!lw.line.Quantity__c}"/>
+                </apex:column>
+
+                <apex:column headerValue="Unit Price">
+                    <apex:inputField value="{!lw.line.Unit_price__c}"/>
+                </apex:column>
+
+                <apex:column headerValue="Total Price">
+                    <apex:outputField value="{!lw.line.Total_Price__c}"/>
+                </apex:column>
+
+                <apex:column headerValue="Description">
+                    <apex:inputField value="{!lw.line.Product_Description__c}"/>
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Save" action="{!saveLines}" />
+                <apex:commandButton value="Cancel" action="{!cancel}" immediate="true"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,86 @@
+<apex:page standardController="Salesorder__c"
+    extensions="SalesorderToInvoiceExt"
+    tabStyle="Salesorder__c">
+
+    <apex:form >
+        <apex:pageMessages />
+
+        <apex:pageBlock title="New Invoice" mode="edit">
+
+            <!-- Invoice Information -->
+            <apex:pageBlockSection title="Invoice Information" columns="2">
+
+               
+                   <apex:outputLabel value="Payment Terms"/>
+                <apex:outputField value="{!so.Payment_terms__c}"/>
+                
+                <apex:outputLabel value="Account"/>
+                <apex:outputField value="{!so.Account__c}"/>
+
+                <apex:outputLabel value="Contact"/>
+                <apex:outputField value="{!so.Contact__c}"/>
+
+               
+
+                <apex:outputLabel value="Warehouse"/>
+                <apex:selectList value="{!wareHouseId}" size="1">
+                    <apex:selectOptions value="{!warehouseOptions}"/>
+                </apex:selectList>
+
+            </apex:pageBlockSection>
+
+            <!-- Item Details -->
+            <apex:pageBlockSection title="Item Details" columns="1" id="items">
+                
+
+                <apex:pageBlockTable value="{!soLineItems}" var="line">
+                    
+                  
+
+                    <apex:column headerValue="Product">
+                        <apex:outputField value="{!line.Product__c}"/>
+                    </apex:column>
+
+                   
+
+                    <apex:column headerValue="Qty">
+                        <apex:outputField value="{!line.Quantity__c}"/>
+                    </apex:column>
+
+                    <!-- EDITABLE -->
+                    <apex:column headerValue="Balance Qty">
+                        <apex:inputField value="{!line.Balanced_Quantity__c}"/>
+                    </apex:column>
+
+                   
+
+                    <!-- DELETE BUTTON -->
+                    <apex:column headerValue="Action">
+                        <apex:commandButton value="Delete"
+                                            action="{!deleteRow}"
+                                            rerender="items">
+                            <apex:param name="rowId"
+                                        value="{!line.Id}"
+                                        assignTo="{!deleteLineId}" />
+                        </apex:commandButton>
+                    </apex:column>
+
+                </apex:pageBlockTable>
+
+            </apex:pageBlockSection>
+
+            <!-- Buttons -->
+            <apex:pageBlockButtons location="bottom">
+
+                <apex:commandButton value="Save"
+                    action="{!createInvoice}" />
+
+                <apex:commandButton value="Cancel"
+                    action="{!cancel}"
+                    immediate="true" />
+
+            </apex:pageBlockButtons>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,39 @@
+<apex:page Controller="LeadManagementVFController" tabStyle="Account">
+    <apex:form >
+        <apex:pageMessages />
+    
+        <apex:pageBlock title="Lead Management - Create Account / Contact / Opportunity">
+        
+            <apex:pageBlockSection title="Account Details" columns="2">
+              <apex:inputField value="{!acc.Name}" required="true" label="Account Name"/>
+               <apex:inputField value="{!acc.Phone}" label="Phone"/>
+                <apex:inputField value="{!acc.Website}" label="Website"/>
+                <apex:inputField value="{!acc.Industry}" rendered="false"/>
+            </apex:pageBlockSection>
+            
+            
+            <apex:pageBlockSection title="Contact Details" columns="2">
+            <apex:inputField value="{!con.FirstName}" label="Frist Name"/>
+              <apex:inputField value="{!con.LastName}" required="true" label="Last Name"/>
+                <apex:inputField value="{!con.Email}" label="Email"/>
+                <apex:inputField value="{!con.Phone}" label="Phone"/>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Opportunity Details" columns="2">
+                <apex:inputField value="{!opp.Name}" required="true" label="Opportunity Name"/>
+                <apex:inputField value="{!opp.Stage__c}" label="Stage"/>
+                <apex:inputField value="{!opp.Close_Date__c}" label="Colse Date"/>
+                <apex:inputField value="{!opp.Total_Amount__c}" label="Amount"/>
+                <apex:inputField value="{!opp.Lead_Source__c}" label="Lead Source"/>
+            </apex:pageBlockSection>
+        
+
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Created Acc/Con/Opp" action="{!saveAll}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}" immediate="true"/>
+            </apex:pageBlockButtons>
+            
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

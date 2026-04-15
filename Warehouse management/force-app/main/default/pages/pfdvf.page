@@ -1,0 +1,11 @@
+<apex:page standardController="account" >
+ <table>
+ <tr>
+ <td>
+ Pranit
+ </td>
+ </tr>
+ </table>
+ 
+ 
+</apex:page>

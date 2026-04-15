@@ -1,0 +1,33 @@
+<apex:page controller="opplineitem1">
+    <apex:form >
+        <apex:pageBlock title="Add Opportunity Line Items">
+
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Add Record" action="{!addRow}" reRender="table" />
+                <apex:commandButton value="Save" action="{!save}" />
+                <apex:commandButton value="Cancel" action="{!cancel}" immediate="true"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockTable value="{!lineItems}" var="item" id="table">
+                <apex:column headerValue="Product">
+                    <apex:inputField value="{!item.Product_custom__c}" />
+                </apex:column>
+                <apex:column headerValue="Quantity">
+                    <apex:inputField value="{!item.Quantity__c}" />
+                </apex:column>
+                <apex:column headerValue="Sales Price">
+                    <apex:inputField value="{!item.Sales_Price__c}" />
+                </apex:column>
+                 <apex:column headerValue="Total Price">
+                    <apex:inputField value="{!item.Total_Price__c}" />
+                </apex:column>
+                
+                 <apex:column headerValue="Name">
+                    <apex:inputField value="{!item.Name}" />
+                </apex:column>
+                
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

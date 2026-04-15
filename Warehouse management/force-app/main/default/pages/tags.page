@@ -1,0 +1,48 @@
+<apex:page standardController="Account" >
+
+<!------ HTML table Tags------>
+
+<table border="1">
+<apex:repeat value="{!account.contacts}" var="ac"> 
+<tr>
+<td>
+{!ac.lastname}
+</td>
+<td>
+{!ac.FirstName}
+</td>
+<td>
+{!ac.phone}
+</td>
+<td>
+{!ac.email}
+</td>
+</tr>
+</apex:repeat>
+</table>
+
+<!------- PageBlock Table Tages ------->
+<apex:pageBlock >
+<apex:pageBlockTable value="{!account.contacts}" var="pb">
+<apex:column value="{!pb.FirstName}"/>
+<apex:column value="{!pb.lastname}"/>
+<apex:column value="{!pb.email}"/>
+</apex:pageBlockTable>
+
+</apex:pageBlock>
+
+<!----- Data table Tags ---->
+
+<apex:dataTable value="{!account.contacts}" var="pk">
+
+<apex:column value="{!pk.lastname}"/>
+<apex:column value="{!pk.firstname}"/>
+<apex:column value="{!pk.email}"/>
+
+
+</apex:dataTable>
+
+
+
+
+</apex:page>

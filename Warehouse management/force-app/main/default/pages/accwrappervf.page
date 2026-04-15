@@ -1,0 +1,47 @@
+<apex:page controller="accwrapper">
+    <apex:form >
+        <apex:pageMessages id="msg"/>
+
+        <apex:pageBlock title="Select Accounts">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!selectedvalue}" value="Select Records" rerender="selectedAccBlock,contactBlock,msg"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockTable value="{!wl}" var="pp">
+                <apex:column >
+                    <apex:inputCheckbox value="{!pp.bo}" />
+                </apex:column>
+                <apex:column value="{!pp.aa.Name}" />
+                <apex:column value="{!pp.aa.Phone}" />
+                <apex:column value="{!pp.aa.Industry}" />
+                <apex:column value="{!pp.aa.Type}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+
+        <!-- Selected Accounts -->
+        <apex:pageBlock title="Selected Accounts" id="selectedAccBlock">
+            <apex:pageBlockTable value="{!acc}" var="aa">
+                <apex:column value="{!aa.Name}" />
+                <apex:column value="{!aa.Phone}" />
+                <apex:column value="{!aa.Industry}" />
+                <apex:column value="{!aa.Type}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+
+        <!-- Related Contacts -->
+        <apex:pageBlock title="Related Contacts" id="contactBlock">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Send Email" action="{!sendEmails}" rerender="msg"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockTable value="{!contactList}" var="c">
+                <apex:column >
+                    <apex:inputCheckbox value="{!c.selected}" />
+                </apex:column>
+                <apex:column value="{!c.con.Name}" />
+                <apex:column value="{!c.con.Email}" />
+                <apex:column value="{!c.con.Phone}" />
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

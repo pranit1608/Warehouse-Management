@@ -1,0 +1,66 @@
+<apex:page controller="testquote1" tabStyle="Opportunity_custom__c">
+    <apex:form >
+      <apex:pageBlock title="Quote">
+          <apex:pageBlockSection columns="2">
+              <apex:inputField value="{!quote.Name}"/>
+              <!---  <apex:inputField value="{!quote.Account__c}"/> --->
+               <apex:inputField value="{!quote.Opportunity_custom__c}"/>
+              <apex:inputField value="{!quote.ContactId__c}"/>
+              <apex:inputField value="{!quote.Expiration_Date__c}"/>
+              <apex:inputField value="{!quote.Description__c}"/>
+              <apex:inputField value="{!quote.Status__c}"/>
+          </apex:pageBlockSection> 
+        </apex:pageBlock>
+        
+        <apex:pageBlock title="Quote Line item">
+        <apex:pageBlockTable value="{!quoteLineItem}" var="qli">
+           <apex:column headerValue="Quote Name">
+               <apex:inputField value="{!qli.Quote_custom__c}"/>
+            </apex:column>
+            
+             <apex:column headerValue="Account ">
+            <apex:inputField value="{!qli.Accountlookup__c}"/>
+                 </apex:column>
+            
+            
+             <apex:column headerValue="Quantity">
+            <apex:inputField value="{!qli.Quantity__c}"/>
+                 </apex:column>
+            
+           
+                <apex:column headerValue="Product">
+                <apex:inputField value="{!qli.Product_customlookup__c}"/>
+            </apex:column>
+            <apex:column headerValue="List Price">
+                <apex:inputField value="{!qli.List_Price__c}"/>
+            </apex:column>
+            
+            <apex:column headerValue="Sales Price">
+                <apex:inputField value="{!qli.Sales_Price__c}"/>
+            </apex:column>
+            
+            
+            
+            
+            <apex:column headerValue="Description">
+                <apex:inputField value="{!qli.Line_Item_Description__c}"/>
+            </apex:column>
+            </apex:pageBlockTable>
+          </apex:pageBlock>
+        
+        
+        <apex:pageBlock >
+            <apex:pageBlockButtons >
+            
+            <apex:commandButton value="save" action="{!save}"/>
+                <apex:commandButton value="Cancel" action="{!cancel}" immediate="true"/>
+            
+            
+            
+            </apex:pageBlockButtons>
+          
+            </apex:pageBlock>
+        </apex:form>
+</apex:page>
+
+<!----- List button : /apex/testquote1?oppId={!Product_customlookup__c.Id} --->

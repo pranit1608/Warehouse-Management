@@ -1,0 +1,15 @@
+<apex:page controller="tabletag">
+<apex:form >
+<apex:pageBlock >
+<apex:pageblockButtons >
+<apex:commandButton value="Save" action="{!mymethod}"/>
+</apex:pageblockButtons>
+<apex:pageBlockSection >
+
+<apex:inputField value="{!acc.name}"/ >
+
+</apex:pageBlockSection>
+
+</apex:pageBlock>
+</apex:form>
+</apex:page>

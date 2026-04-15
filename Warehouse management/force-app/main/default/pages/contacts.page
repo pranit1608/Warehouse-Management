@@ -1,0 +1,46 @@
+<apex:page standardController="Contact">
+<apex:form >
+<apex:pageBlock >
+<apex:pageBlockSection title="Contact Information">
+<apex:inputField value="{!Contact.FirstName}"/>
+<apex:inputfield value="{!contact.lastname}"/>
+<apex:inputfield value="{!contact.Title}"/>
+<apex:inputfield value="{!contact.Department}"/>
+<apex:inputfield value="{!contact.Birthdate}"/>
+<apex:inputfield value="{!contact.LeadSource}"/>
+<apex:inputfield value="{!contact.CurrencyIsoCode}"/>
+<apex:inputfield value="{!contact.Phone}"/>
+<apex:inputfield value="{!contact.HomePhone}"/>
+<apex:inputfield value="{!contact.MobilePhone}"/>
+<apex:inputfield value="{!contact.OtherPhone}"/>
+<apex:inputfield value="{!contact.Fax}"/>
+<apex:inputfield value="{!contact.Email}"/>
+<apex:inputfield value="{!contact.AssistantName}"/>
+<apex:inputfield value="{!contact.AssistantPhone}"/>
+</apex:pageBlockSection>
+
+<apex:pageBlockSection title="Address Information">
+<apex:inputfield value="{!contact.MailingStreet}"/> 
+<apex:inputfield value="{!contact.MailingCity}"/>  
+<apex:inputfield value="{!contact.OtherStreet}"/> 
+<apex:inputfield value="{!contact.OtherCity}"/>
+
+</apex:pageBlockSection>
+
+<apex:pageBlockSection title="Additional Information">
+<apex:inputfield value="{!contact.Languages__c}"/>
+<apex:inputfield value="{!contact.Level__c}"/>
+
+</apex:pageBlockSection>
+
+<apex:pageBlockSection >
+<apex:inputfield value="{!contact.Description}"/>
+
+
+</apex:pageBlockSection>
+
+
+
+</apex:pageBlock>
+</apex:form>
+</apex:page>

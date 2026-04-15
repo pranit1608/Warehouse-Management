@@ -1,0 +1,46 @@
+<apex:page standardController="Account">
+ <apex:form >
+     <apex:pageBlock >
+     <apex:pageBlockSection title="Personal Information">
+     <apex:inputfield value="{! Account.name}" / >
+     <apex:inputField value="{!Account.phone}" / >
+         <apex:inputField value="{!Account.rating}"/>
+         <Apex:inputField value="{!Account.site}"/>
+         <apex:inputField value="{!Account.type}"/>
+         <apex:inputField value="{!Account.Industry}"/>
+         <apex:inputField value="{!Account.AnnualRevenue}"/>
+            <apex:inputField value="{!Account.fax}"/>
+<apex:inputField value="{!Account.website}"/>         
+         <apex:inputField value="{!Account.TickerSymbol}"/>
+         <apex:inputField value="{!Account.Ownership}"/>
+             
+         </apex:pageBlockSection>
+         
+         <apex:pageBlockSection title="Billing Address">
+        
+        <apex:inputField value="{!Account.BillingCountry}"/>
+        <apex:inputField value="{!Account.BillingStreet}"/>
+        <apex:inputField value="{!Account.BillingCity}"/>       
+         
+         </apex:pageBlockSection>
+         
+         <apex:pageBlockSection title="Shipping Addres">
+         <apex:inputField value="{!Account.ShippingCountry}"/>
+         <apex:inputField value="{!Account.ShippingStreet}"/>
+         <apex:inputField value="{!Account.ShippingCity}"/>
+         
+         
+         </apex:pageBlockSection>
+         
+         <apex:pageBlockButtons >
+      
+      <apex:commandButton value="New rec" action="{!Save}"/>   
+      <apex:commandButton value="Closed" action="{!Cancel}"/>
+         
+         </apex:pageBlockButtons>
+        
+     
+     </apex:pageBlock>
+    
+ </apex:form>
+</apex:page>

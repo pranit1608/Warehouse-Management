@@ -1,0 +1,36 @@
+<apex:page controller="sentEmailquote">
+    <apex:form >
+        <apex:pageMessages />
+    <h1>
+        Email Sent
+        </h1>
+    <apex:pageblock title="Quote Email">
+        
+        <apex:pageBlockSection columns="1">
+        <apex:inputText label="To" value="{!toAddress}"/>
+            <apex:inputText label="CC" value="{!ccAddress}"/>
+            <apex:inputText label="Subject" value="{!subject}"/>
+            <apex:inputTextarea label="Body" value="{!body}" richText="true" rows="15" cols="100" />
+        
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockButtons >
+        
+        <apex:commandButton value="Sent" action="{!sendemail}"/>
+        
+        
+        </apex:pageBlockButtons>
+        
+        <apex:pageBlock >
+         <apex:pageBlockSection title="Quote Preview" columns="1">
+                <iframe src="/apex/QuotePFD?id={!quoteId}" width="100%" height="600px" 
+                        style="border:1px solid #ccc; margin-top:10px;">
+              
+                </iframe>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+           
+        </apex:pageblock>
+    
+    </apex:form>
+</apex:page>

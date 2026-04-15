@@ -1,0 +1,7 @@
+<apex:page controller="sentemail1" action="{!sendEmail}">
+<h1>
+    Email sent...!
+    </h1>
+
+
+</apex:page>

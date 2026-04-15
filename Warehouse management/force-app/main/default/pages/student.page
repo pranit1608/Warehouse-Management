@@ -1,0 +1,24 @@
+<apex:page controller="tabletag4">
+ <apeX:form >
+ <apex:pageBlock >
+ <apex:pageBlockButtons >
+ <apex:commandButton value="Save" Action="{!mymethode}"/>
+ </apex:pageBlockButtons>
+ <apex:pageBlockSection title="Information">
+ <apex:inputfield value="{!st.name}"/>
+ <apex:inputfield value="{!st.Age__c}"/>
+ <apex:inputfield value="{!st.Class_Name__c}"/>
+ <apex:inputField value="{!st.Roll_No__c}"/> 
+ <apex:inputField value="{!st.Gender__c}"/>
+  <apex:inputField value="{!st.Parent__c}"/>
+ </apex:pageBlockSection>
+ 
+ <apex:pageBlockSection title="Address ">
+ <apex:inputfield value="{!st.States__c}"/>
+ <apex:inputfield value="{!st.Cities__c}"/>
+ </apex:pageBlockSection>
+ 
+ 
+ </apex:pageBlock>
+  </apeX:form>
+</apex:page>

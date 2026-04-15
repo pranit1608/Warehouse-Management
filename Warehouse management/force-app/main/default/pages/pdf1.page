@@ -1,0 +1,134 @@
+<apex:page standardController="Opportunity" renderAs="pdf">
+  
+    <div class="header">
+        <table> 
+            <tr>
+                <td style="width:80%">
+                    <apex:image url="{!$Resource.logo}" width="80" height="80" alt="Logo" />
+                    <h2>Salesforce</h2>
+                    [Street Address]<br/>
+                    [City, ST ZIP]<br/>
+                    Phone: [000-000-0000]<br/>
+                    Fax: [000-000-0000]<br/>
+                    Website: Salesforce@gmail.com<br/>
+                </td>
+                <td class="right">
+                    <h1 class="invoice-title">INVOICE</h1>
+                    <b>Date:</b> {!TEXT(TODAY())} <br/>
+                    <b>Invoice #:</b> {!Opportunity.Id} <br/>
+                    <b>Customer ID:</b> {!Opportunity.AccountId} <br/>
+                    <b>Due Date:</b> {!TEXT(DATE(YEAR(TODAY()), MONTH(TODAY())+1, DAY(TODAY())))} <br/>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>BILL TO: </h3>
+         Name <br/>
+        Compny Name<br/>
+        Street Address <br/>
+        City,ST ZIP <br/>
+        Phone <br/>
+        
+        <!---------
+        {!Opportunity.Account.Name} <br/>
+        {!Opportunity.Account.BillingStreet} <br/>
+        {!Opportunity.Account.BillingCity}, {!Opportunity.Account.BillingState} {!Opportunity.Account.BillingPostalCode} <br/>
+        {!Opportunity.Account.Phone} <br/>
+        -----> 
+    </div>
+
+    <div class="section">
+        <table>
+            <thead>
+                <tr style="background-color:#080809;color:#ffffff;">
+                    <th style="Padding-left:10px;padding-right:250px;"> Description </th>
+                    <th style="text-align:center;padding-right: 15px;padding-left: 15px;"> Unit Price </th>
+                    <th style="text-align:center;padding-right: 15px;padding-left: 15px;">Qty</th>
+                    <th style="text-align:center;padding-right: 15px;padding-left: 15px;">Taxed</th>
+                    <th style="text-align:center;padding-right: 15px;padding-left: 15px;">Amount</th>
+                </tr>
+            </thead>
+            
+          
+          <!---------
+            <apex:repeat value="{!Opportunity.OpportunityLineIteams}" var="pp" >
+         
+            
+            <tr>
+             <td>
+             {!pp.Product2.Name}"
+             </td>
+             <td>
+             {!pp.SalesPrice}
+             </td>
+             <td>
+             {!pp.Quantity}
+             </td>
+             <td>
+             {!pp.TotalPrice}
+             </td>
+             </tr>
+            
+            
+            </apex:repeat>
+            
+            -->
+            
+            <tbody>
+                <tr>
+                    <td>Service Fee</td>
+                    <td>$150.00</td>
+                    <td></td>
+                    <td></td>
+                    <td>$150.00</td>
+                </tr>
+                <tr>
+                    <td>Labor Cost </td>
+                    <td>$75.00</td>
+                    <td>5</td>
+                    <td></td>
+                    <td>$375.00</td>
+                </tr>
+                <tr>
+                    <td>Parts</td>
+                    <td>$25.00</td>
+                    <td>3</td>
+                    <td>X</td>
+                    <td>$75.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Totals Section -->
+    <table class="total-table" style="width: 40%; float: right; margin-top: 10px;">
+        <tr><td>Subtotal:</td><td class="right">600.00</td></tr>
+        <tr><td>Taxable:</td><td class="right">75.00</td></tr>
+        <tr><td>Tax rate:</td><td class="right">6.250%</td></tr>
+        <tr><td>Tax due:</td><td class="right">4.69</td></tr>
+        <tr><td>Other:</td><td class="right">-</td></tr>
+        <tr class="highlight">
+            <td class="total-label">TOTAL</td>
+            <td class="total-label right">$ 604.69</td>
+        </tr>
+    </table>
+
+    <div class="section">
+        <h4>Other Comments:</h4>
+        <ul>
+            <li>Total payment due in 30 days</li>
+            <li>Please include the invoice number on your check</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        Make all checks payable to <b> Salesforce</b><br/><br/>
+        If you have any questions about this invoice, please contact<br/>
+        Name: Salesforce, Phone: 00000, E-mail: Salesforc@gmail.com<br/><br/>
+    </div>
+     <div style="text-align: center; font-weight: bold; font-size: 18px;">
+        Thank You For Your Business!
+    </div>
+</apex:page>

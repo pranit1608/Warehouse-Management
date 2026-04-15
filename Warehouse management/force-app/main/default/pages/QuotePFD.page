@@ -1,0 +1,94 @@
+<apex:page controller="quoteapexpdf" renderAs="pdf">
+    
+    <apex:pageBlock > 
+
+    <apex:pageBlockSection columns="1">
+    
+    <h1>
+        Quote PDF
+    </h1>
+    <table border='1'>
+     
+        
+        <tr>
+        <td>
+            Quote Name :- 
+            </td>
+        <td>
+            {!quote.name}
+            </td>
+        
+        </tr>
+        
+        <tr>
+        <tb>Account Name:- </tb>
+            <tb>{!quote.account__r.name}</tb>
+        </tr>
+        
+       
+        
+        <tr>
+        <tb>Quote Number:- </tb>
+        <tb>{!quote.Quote_Number__c} </tb>
+        
+        </tr>
+        
+        <tr>
+        <tb> Opprtunity:- </tb>
+        <tb> {!quote.Opportunity_custom__r.name}</tb>
+        </tr>
+        
+        <tr>
+        <tb>Status:- </tb>
+        <tb>{!quote.Status__c}</tb>
+        
+        </tr>
+        
+        <tr>
+        <tb>Tax:- </tb>
+        <tb>{!quote.Tax__c}</tb>
+           
+       </tr>
+        <tr>
+        <tb>  Grand Total :- </tb>
+        <tb>{!quote.Grand_Total__c}</tb>
+        
+        </tr>
+        
+        <tr>
+        <tb> Discount :- </tb>
+         <tb>{!quote.Discount__c}</tb>
+        
+        </tr>
+        
+        
+        
+        <tr>
+        <tb> Email:- </tb>
+        <tb>{!quote.Email__c}</tb>
+        
+        </tr>
+        
+        <tr>
+        <tb>Phone No:- </tb>
+            <tb> {!quote.Phone__c}</tb>
+        </tr>
+         
+    </table>
+ </apex:pageBlockSection>
+        
+       
+        <!---
+        <apex:pageBlockSection>
+        <iframe src="/apex/QuotePFD?id={!Quote_custom__c.Id}" width="100%" height="500px">
+            
+            </iframe>
+        
+        
+        
+        </apex:pageBlockSection>
+        ---->
+        
+        
+        </apex:pageBlock>
+</apex:page>
